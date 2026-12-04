@@ -24,7 +24,7 @@
 
                if (!Array.isArray(products) || products.length === 0) {
                   container.innerHTML = `<p>Your cart is empty.</p>
-                                         <button type="button" onclick="window.location.href='catalog.php'">Continue Shopping</button>
+                                         <button type="button" onclick="window.location.href='index.php'">Continue Shopping</button>
                                          <?php if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') { ?>
                                          <button type="button" onclick="window.location.href='adminProducts.html'">Back to Admin Page</button>
                                          <?php } ?>`;
