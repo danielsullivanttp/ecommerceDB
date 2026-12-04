@@ -1,6 +1,12 @@
 FROM php:8.3-apache
 
-RUN docker-php-ext-install mysqli pdo_mysql
+RUN apt-get update && apt-get install -y \
+    unzip \
+    zip \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN docker-php-ext-install mysqli pdo_mysql zip
 
 WORKDIR /var/www/html
 
