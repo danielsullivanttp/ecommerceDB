@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+   <html>
+      <head>
+         <title>Add Administrator</title>
+         <link rel="stylesheet" href="styles.css"> 
+      </head>
+      <body>
+         <h2>Add Administrator</h2>
+
+         <form id="adminForm">
+            Username:<br>
+            <input type="text" id="username" required>
+            <br><br>
+
+            Email:<br>
+            <input type="email" id="email" required>
+            <br><br>
+
+            Password:<br>
+            <input type="password" id="password" required>
+            <br><br>
+
+            <button type="submit">Create Administrator</button>
+            <button type="button" onclick="window.location.href='adminProducts.html'">Back To Admin Page</button>
+            <button type="button" onclick="window.location.href='index.php'">Check Catalog</button>
+         </form>
+         <br>
+         <div id="message"></div>
+         <script>
+            document.getElementById("adminForm").addEventListener("submit", function(event){ 
+               event.preventDefault();
+
+               let username = document.getElementById("username").value;
+               let email = document.getElementById("email").value;
+               let password = document.getElementById("password").value;
+
+               fetch("addAdmin.php", {
+                  method: "POST",
+                  headers:
+                  {
+                     "Content-Type": "application/x-www-form-urlencoded"
+                  },
+                  body:
+                     "username = " + encodeURIComponent(username) + "&email=" + encodeURIComponent(email) + "&password=" + encodeURIComponent(password)
+                  })
+                  .then(response => response.json())
+                  .then(data => {
+                     document.getElementById("message").innerHTML = data.message;
+                  })
+                  .catch(error => {
+                     console.error(error);
+
+                     document.getElementById("message").innerHTML = "An error occurred.";
+                  });
+               });
+            </script>
+         </body>
+      </html>

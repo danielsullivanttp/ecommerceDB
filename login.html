@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+   <html>
+      <head>
+         <title>Sit & Shop Login</title>
+         <link rel="stylesheet" href="styles.css">
+      </head>
+      <body>
+         <h1>Sit & Shop Login</h1>
+         <form id="loginForm" class="small-form">
+            Username:<br>
+            <input type="text" id="username" required>
+            <br><br>
+
+            Email:<br>
+            <input type="email" id="email" required>
+            <br><br>
+
+            Password:<br>
+            <input type="password" id="password" required>
+            <br><br>
+
+            <button type="submit"> Login </button>
+            <button type="button" id="createUserBtn">Create Account</button>
+         </form>
+         <br>
+
+         <p id="message"></p>
+         <script>
+            document.getElementById("loginForm").addEventListener("submit", function(event) {
+               event.preventDefault();
+
+               let username = document.getElementById("username").value;
+               let email = document.getElementById("email").value;
+               let password = document.getElementById("password").value;
+
+               fetch(
+                  "loginPage.php", {
+                  method: "POST",
+                  headers: {
+                     "Content-Type": "application/x-www-form-urlencoded"
+                  },
+                  body:
+                     "username=" + encodeURIComponent(username) + "&email=" + encodeURIComponent(email) + "&password=" + encodeURIComponent(password)
+               })
+               .then(response => response.json())
+               .then(data => {
+                  if (data.success) {
+                     if (data.role === "admin") {
+                        window.location.href = "adminProducts.html";
+                     } else {
+                          window.location.href = "index.php";
+                     }
+                  } else {
+                       document.getElementById("message").textContent = data.message;
+                  }
+               })
+               .catch(error => {
+                  console.error(error);
+                  document.getElementById("message").textContent = "Login failed.";
+               });
+            });
+ 
+            document.getElementById("createUserBtn").addEventListener("click", function() {
+               let username = document.getElementById("username").value.trim();
+               let email = document.getElementById("email").value.trim();
+               let password = document.getElementById("password").value;
+ 
+               if (!username || !email || !password) {
+                  document.getElementById("message").textContent = "Please fill in username, email, and password.";
+                  return;
+               }
+
+               fetch("createUser.php", {
+                  method: "POST",
+                  headers: {
+                     "Content-Type": "application/x-www-form-urlencoded"
+                  },
+                  body:
+                     "username=" + encodeURIComponent(username) + "&email=" + encodeURIComponent(email) + "&password=" + encodeURIComponent(password)
+                  })
+                  .then(response => response.json())
+                  .then(data => {
+                     if (data.success) {
+                        document.getElementById("message").textContent = "Account created successfully. You may now login.";
+                        document.getElementById("password").value = "";
+                     } else {
+                          document.getElementById("message").textContent = data.message;
+                       }
+               })
+               .catch(error => {
+                  console.error(error);
+                  document.getElementById("message").textContent = "Account creation failed.";
+               });
+            });
+         </script>
+      </body>
+   </html>

@@ -1,0 +1,112 @@
+body {
+   font-family: Arial, sans-serif;
+   background-color: #f4f6f9;
+   color: #333;
+   margin: 0;
+   padding: 20px;
+   text-align: center;
+}
+
+h1,h2 {
+   color: #1f2937;
+}
+
+a {
+   color: #2563eb;
+   text-decoration: none;
+   font-weight: bold;
+}
+
+a:hover {
+   text-decoration: underline;
+}
+
+.small-form {
+   width: 350px;
+   margin: 30px auto;
+   padding: 20px;
+   background: white;
+   border-radius: 10px;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+   text-align: left;
+}
+
+.large-form {
+   width: 700px;
+   max-width: 90%;
+   margin: 30px auto;
+   padding: 20px;
+   background: white;
+   border-radius: 10px;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+   text-align: center;
+}
+
+.checkout-form {
+   width: 350px;
+   margin: 30px auto;
+   text-align: left;
+}
+
+.checkout-form input {
+   width: 300px;
+   display: block;
+   margin-bottom: 15px;
+}
+
+
+input {
+   width: 350px;
+   padding: 10px;
+   margin-bottom: 15px;
+   border: 1px solid #ccc;
+   border-radius: 5px;
+   box-sizing: border-box;
+   font-size: 14px;
+}
+
+button,
+input[type="submit"] {
+   background-color: #2563eb;
+   color: white;
+   border: none;
+   padding: 12px 20px;
+   border-radius: 6px;
+   cursor: pointer;
+   font-size: 14px;
+   font-weight: bold;
+   transition: background-color 0.2s;
+}
+
+button:hover,
+input[type="submit"]:hover {
+   background-color: #1d4ed8;
+}
+
+button:disabled {
+   background-color: gray;
+   cursor: not-allowed;
+}
+
+.product-card {
+   background: white;
+   border: 1px solid #ddd;
+   border-radius: 10px;
+   padding: 15px;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#catalogList {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+   gap: 20px;
+}
+
+.nav-link {
+   margin-right: 15px;
+}
+
+table {
+   margin: 0 auto;
+   border-collapse: collapse;
+}

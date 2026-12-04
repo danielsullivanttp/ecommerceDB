@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+   <html>
+      <head>
+         <title>Product Administration</title>
+         <link rel="stylesheet" href="styles.css">
+      </head>
+      <body>
+         <a href="logoutPage.php">Logout</a>
+         |
+         <a href="index.php">View Catalog</a>
+
+         <h2>Product Administration</h2>
+         <form id="productForm" class="large-form>
+            Product Name:<br>
+            <input type="text" id="productName" required><br><br>
+
+            Description:<br>
+            <input type="text" id="description"><br><br>
+
+            Price:<br>
+            <input type="text" id="price"><br><br>
+
+            Stock Quantity:<br>
+            <input type="text" id="stockQuantity"><br><br>
+
+            Image URL:<br>
+            <input type="text" id="imageURL"><br><br>
+
+            Category:<br>
+            <input type="text" id="category"><br><br>
+
+            <button type="button" onclick="sendRequest('addProduct')" class="button-group">Add Product</button>
+            <button type="button" onclick="sendRequest('updateProduct')">Update Product</button>
+            <button type="button" onclick="sendRequest('deleteProduct')">Delete Product</button>
+            <button type="button" onclick="window.location.href='adminUsers.html'">Add Administrator</button>
+         </form>
+         <br>
+
+         <p id="message"></p>
+         <script>
+            function sendRequest(action) {
+               const productName = document.getElementById("productName").value;
+               const description = document.getElementById("description").value;
+               const price = document.getElementById("price").value;
+               const stockQuantity = document.getElementById("stockQuantity").value; 
+               const imageURL = document.getElementById("imageURL").value;
+               const category = document.getElementById("category").value;
+   
+               let body = "productName=" + encodeURIComponent(productName) + "&description=" + encodeURIComponent(description) + "&price=" +
+                          encodeURIComponent(price) + "&stockQuantity=" + encodeURIComponent(stockQuantity) + "&imageURL=" +  encodeURIComponent(imageURL) +
+                          "&category=" + encodeURIComponent(category) + "&action=" + encodeURIComponent(action);
+
+               fetch("insertProducts.php", {
+                  method: "POST",
+                  headers:
+                  {
+                     "Content-Type":
+                     "application/x-www-form-urlencoded"
+                  },
+                  body: body
+               })
+               .then(response => response.json())
+               .then(data => {
+                  document.getElementById("message").innerHTML = data.message;
+
+                  if(data.success) {
+                     document.getElementById("productForm").reset();
+                  }
+               })
+               .catch(error => {
+                  console.error(error);
+
+                  document.getElementById("message").innerHTML = "An error occurred.";
+               });
+            }
+         </script>
+      </body>
+   </html>
