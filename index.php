@@ -16,7 +16,7 @@
          <?php
             }
          ?>
-         <a href="logoutPage.php">Logout</a>
+         <a href="login.html">Logout</a>
          
          <h1>Sit & Shop Catalog</h1>
 
