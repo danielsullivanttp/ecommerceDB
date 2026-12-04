@@ -3,10 +3,6 @@
    require_once __DIR__ . '/vendor/autoload.php';
    require_once __DIR__ . '/config.php';
 
-   $client = Resend::client(getenv("RESEND_API_KEY"));
-
-   echo "Resend loaded successfully";
- 
    function sendOrderNotification($customerName, $customerEmail, $orderId, $orderTotal) {
       try {
          $resend = Resend::client(getenv("RESEND_API_KEY"));
