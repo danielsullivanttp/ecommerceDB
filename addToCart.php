@@ -3,7 +3,9 @@
    session_start();
    
    header("Content-Type: application/json");
-
+  
+   require_once __DIR__ . "/config.php"; 
+   
    $cleanCart = [];
    
    if (!empty($_SESSION["cart"]) && is_array($_SESSION["cart"])) {
@@ -29,20 +31,10 @@
       exit;
    }
 
-   $conn = mysqli_connect("ecommercedb-45jp4t.db.enzonic.com", "u_0cjalcz1ji.ecommercedb-45jp4t", getenv('DB_PASSWORD'), "main", 3306);
-
-   if (!$conn) {
-      http_response_code(500);
-    
-      echo json_encode(["success" => false, "message" => "Database connection failed."]);
-      
-      exit;
-   }
-
    $sql = "SELECT stockQuantity FROM Product WHERE productID = $productId LIMIT 1";
    $result = mysqli_query($conn, $sql);
    $row = $result ? mysqli_fetch_assoc($result) : null;
-   
+
    mysqli_close($conn);
 
    if (!$row) {
