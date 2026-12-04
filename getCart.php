@@ -4,7 +4,7 @@
 
    header("Content-Type: application/json");
 
-   $conn = mysqli_connect("localhost", "root", "", "ecommerceDB");
+   require_once __DIR__ . '/config.php';
    
    if (!$conn) {
       http_response_code(500);

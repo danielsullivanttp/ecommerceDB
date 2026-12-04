@@ -2,7 +2,7 @@
 
    session_start();
 
-   require_once 'config.php';
+   require_once __DIR__ . '/config.php';
    require_once 'emailFunctions.php';
 
    if (!isset($_SESSION['userID'])) {
