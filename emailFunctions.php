@@ -9,7 +9,7 @@
  
    function sendOrderNotification($customerName, $customerEmail, $orderId, $orderTotal) {
       try {
-         $resend = Resend::client(RESEND_API_KEY);
+         $resend = Resend::client(getenv("RESEND_API_KEY"));
 
          $html = "<h2>New Order Received</h2>
                   <p><strong>Order ID:</strong> {$orderId}</p>
