@@ -1,33 +1,34 @@
 <?php
 
-$servername = "ecommercedb-45jp4t.db.enzonic.com";
-$username = "u_0cjalcz1ji.ecommercedb-45jp4t";
-$password = getenv('DB_PASSWORD');
-$dbname = "main";
-$port = 3306;
+   $servername = "gateway01.us-west-2.prod.aws.tidbcloud.com";
+   $username = "YOUR_TIDB_USERNAME";
+   $password = getenv('DB_PASSWORD');
+   $dbname = "ecommerceDB";
+   $port = 4000;
 
-mysqli_report(MYSQLI_REPORT_OFF);
+   $conn = mysqli_init();
 
-$conn = mysqli_init();
+   mysqli_ssl_set(
+      $conn,
+      NULL,
+      NULL,
+      __DIR__ . "/tidb-ca.pem",
+      NULL,
+      NULL
+   );
 
-if (!$conn) {
-    die("Database initialization failed.");
-}
+   if (!mysqli_real_connect(
+      $conn,
+      $servername,
+      $username,
+      $password,
+      $dbname,
+      $port,
+      NULL,
+      MYSQLI_CLIENT_SSL
+   )) {
+      error_log("Database connection failed: " . mysqli_connect_error());
+      die("Database connection failed.");
+   }
 
-if (!mysqli_real_connect(
-    $conn,
-    $servername,
-    $username,
-    $password,
-    $dbname,
-    $port,
-    null,
-    MYSQLI_CLIENT_SSL
-)) {
-    error_log("Database Connection Failed: " . mysqli_connect_error());
-    die("Database connection failed.");
-}
-
-mysqli_set_charset($conn, "utf8mb4");
-
-define('RESEND_API_KEY', getenv('RESEND_API_KEY'));
+   mysqli_set_charset($conn, "utf8mb4");
