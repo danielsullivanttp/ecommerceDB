@@ -2,7 +2,7 @@
 
    session_start();
 
-   if (!isset($_SESSION['user_id']) && !isset($_SESSION['username']) && !isset($_SESSION['loggedin'])) {
+   if (!isset($_SESSION['userID']) && !isset($_SESSION['username']) && !isset($_SESSION['loggedin'])) {
       header("Location: login.html");
       exit();
 }
