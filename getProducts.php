@@ -1,24 +1,19 @@
 <?php
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "ecommerceDB";
-
-$conn = mysqli_connect(
-                  $servername,
-                  $username,
-                  $password,
-                  $dbname
-               );
-
-   if(!$conn)
-   {
+   $servername = "ecommercedb-45jp4t.db.enzonic.com";
+   $username = "u_0cjalcz1ji.ecommercedb-45jp4t";
+   $password = getenv('DB_PASSWORD');
+   $dbname = "main";
+   $port = 3306;
+   
+   $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
+   
+   if(!$conn) {
       die("Connection failed: " . mysqli_connect_error());
    }
 
-$sql = "SELECT * FROM Product ORDER BY category, productName";
-$result = mysqli_query($conn, $sql);
+   $sql = "SELECT * FROM Product ORDER BY category, productName";
+   $result = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
    <html>
@@ -44,9 +39,9 @@ $result = mysqli_query($conn, $sql);
                <input type="hidden" name="productID" value="<?php echo $row['productID']; ?>">
                <button type="submit">Add To Cart</button>
             </form><br><hr><br>              
-        </div>
-<?php
-}
-?>
-       </body>
+         </div>
+         <?php
+           }
+         ?>
+      </body>
    </html>
