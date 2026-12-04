@@ -9,7 +9,8 @@
    $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
 
    if (!$conn) {
-      die("Database Connection Failed: " . mysqli_connect_error());
+    error_log("Database Connection Failed: " . mysqli_connect_error());
+    die("Database connection failed. Check Render logs.");
    }
 
    define('RESEND_API_KEY', getenv('RESEND_API_KEY'));
