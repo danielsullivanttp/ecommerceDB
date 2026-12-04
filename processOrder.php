@@ -18,7 +18,9 @@
    }
 
    $userID = $_SESSION['userID'];
-   
+
+   mysqli_begin_transaction($conn);
+
    $address = trim($_POST['address']);
    $city = trim($_POST['city']);
    $state = trim($_POST['state']);
@@ -44,17 +46,25 @@
    $customer = mysqli_fetch_assoc($result);
 
    if (!$customer) {
+	  $idResult = mysqli_query($conn, "SELECT COALESCE(MAX(customerID), 0) + 1 AS nextID FROM Customer FOR UPDATE"); 
+      $idRow = mysqli_fetch_assoc($idResult);
+      $customerID = $idRow['nextID'];  
       $sql = "INSERT INTO Customer(
-                               userID, 
-                               address, city, state, zipCode
+                             customerID,
+                             userID,
+                             address,
+                             city,
+                            state,
+                            zipCode
                           )
                           VALUES(
                              ?,
                              ?,
                              ?,
                              ?,
+                             ?,
                              ?
-                          )";
+                         )";
 
       $stmt = mysqli_prepare($conn, $sql);
 
