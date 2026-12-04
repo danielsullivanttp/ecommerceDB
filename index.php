@@ -26,7 +26,7 @@
          <h1>Sit & Shop Catalog</h1>
 
          <button id="viewCartBtn" onclick="window.location.href='shoppingCart.php'">View Cart</button>
-	 <button type="button" id="clearCartBtn">Clear Cart</button>
+	     <button type="button" id="clearCartBtn">Clear Cart</button>
 
          <p>Welcome! Your login succeeded and brought you to the catalog page.</p>
          <p id="statusMessage"></p>
