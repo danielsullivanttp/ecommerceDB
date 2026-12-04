@@ -14,12 +14,13 @@
       exit();
    }
  
-   $servername = "localhost";
-   $username = "root";
-   $password = "";
-   $dbname = "ecommerceDB";
- 
-   $conn = mysqli_connect($servername, $username, $password, $dbname);
+   $servername = "ecommercedb-45jp4t.db.enzonic.com";
+   $username = "u_0cjalcz1ji.ecommercedb-45jp4t";
+   $password = "YOUR_ENZONIC_PASSWORD";
+   $dbname = "main";
+   $port = 3306;
+
+   $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
  
    if(!$conn) {
       echo json_encode(["success" => false, "message" => mysqli_connect_error()]);

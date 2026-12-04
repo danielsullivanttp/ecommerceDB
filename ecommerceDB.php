@@ -5,11 +5,14 @@
       </head>
       <body>
          <?php
-            $servername = "localhost";
-            $username = "root";
-            $password = "";
-                   
-            $conn = mysqli_connect($servername, $username, $password);
+           
+            $servername = "ecommercedb-45jp4t.db.enzonic.com";
+            $username = "u_0cjalcz1ji.ecommercedb-45jp4t";
+            $password = getenv('DB_PASSWORD');
+            $dbname = "main";
+            $port = 3306;
+   
+            $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
            
             if (!$conn) {
                die("Connection failed: " . mysqli_connect_error());

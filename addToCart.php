@@ -29,7 +29,7 @@
       exit;
    }
 
-   $conn = mysqli_connect("localhost", "root", "", "ecommerceDB");
+   $conn = mysqli_connect("ecommercedb-45jp4t.db.enzonic.com", "u_0cjalcz1ji.ecommercedb-45jp4t", getenv('DB_PASSWORD'), "main", 3306);
 
    if (!$conn) {
       http_response_code(500);

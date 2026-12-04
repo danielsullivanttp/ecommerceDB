@@ -1,11 +1,12 @@
 <?php
 
-   $servername = "localhost";
-   $username = "root";
-   $password = "";
-   $dbname = "ecommerceDB";
-
-   $conn = mysqli_connect($servername, $username, $password, $dbname);
+   $servername = "ecommercedb-45jp4t.db.enzonic.com";
+   $username = "u_0cjalcz1ji.ecommercedb-45jp4t";
+   $password = getenv('DB_PASSWORD');
+   $dbname = "main";
+   $port = 3306;
+   
+   $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
 
    if (!$conn) {
       die("Database Connection Failed: " . mysqli_connect_error());
