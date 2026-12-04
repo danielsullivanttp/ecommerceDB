@@ -4,7 +4,7 @@
 
    $servername = "ecommercedb-45jp4t.db.enzonic.com";
    $username = "u_0cjalcz1ji.ecommercedb-45jp4t";
-   $password = "YOUR_ENZONIC_PASSWORD";
+   $password = getenv('DB_PASSWORD');
    $dbname = "main";
    $port = 3306;
 
