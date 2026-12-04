@@ -26,7 +26,7 @@
 
    function sendCustomerConfirmation($customerName, $customerEmail, $orderId, $orderTotal) {
       try {
-         $resend = Resend::client(RESEND_API_KEY);
+         $resend = Resend::client(getenv("RESEND_API_KEY"));
 
          $html = "<h2>Order Confirmation</h2>
                   <p>Thank you for your order, {$customerName}.</p>
