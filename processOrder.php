@@ -27,9 +27,9 @@
    $zipCode = trim($_POST['zipCode']);
 
    $sql = "SELECT customerID
-           FROM Customer
-           WHERE userID = ?
-          ";
+        FROM Customer
+        WHERE userID = ?
+       ";
 
    $stmt = mysqli_prepare($conn, $sql);
 
@@ -46,16 +46,19 @@
    $customer = mysqli_fetch_assoc($result);
 
    if (!$customer) {
-	  $idResult = mysqli_query($conn, "SELECT COALESCE(MAX(customerID), 0) + 1 AS nextID FROM Customer FOR UPDATE"); 
+      $idResult = mysqli_query($conn, "SELECT COALESCE(MAX(customerID), 0) + 1 AS nextID FROM Customer FOR UPDATE");
+
       $idRow = mysqli_fetch_assoc($idResult);
-      $customerID = $idRow['nextID'];  
+
+      $customerID = $idRow['nextID'];
+
       $sql = "INSERT INTO Customer(
                              customerID,
                              userID,
                              address,
                              city,
-                            state,
-                            zipCode
+                             state,
+                             zipCode
                           )
                           VALUES(
                              ?,
@@ -64,7 +67,7 @@
                              ?,
                              ?,
                              ?
-                         )";
+                          )";
 
       $stmt = mysqli_prepare($conn, $sql);
 
@@ -72,15 +75,13 @@
          die("Prepare failed: " . mysqli_error($conn));
       }
 
-      mysqli_stmt_bind_param($stmt, "issss", $userID, $address, $city, $state, $zipCode);
+      mysqli_stmt_bind_param($stmt, "iissss", $customerID, $userID, $address, $city, $state, $zipCode);
 
-      if (!mysqli_stmt_execute($stmt)) {
-         die("Customer insert failed: " . mysqli_error($conn));
-      }
-
-      $customerID = mysqli_insert_id($conn);
+     if (!mysqli_stmt_execute($stmt)) {
+        die("Customer insert failed: " . mysqli_error($conn));
+     } 
    } else {
-        $customerID = $customer['customerID'];
+       $customerID = $customer['customerID'];
      }
 
    $subTotal = 0;
@@ -89,7 +90,7 @@
       $sql = "SELECT price
               FROM Product
               WHERE productID = ?
-	     ";
+             ";
 
       $stmt = mysqli_prepare($conn, $sql);
 
@@ -108,29 +109,40 @@
       if ($product) {
          $subTotal += ($product['price'] * $quantity);
       }
-   }   
+   }
 
    $tax = round($subTotal * 0.08, 2);
    $total = round($subTotal + $tax, 2);
 
    $status = "Placed";
 
+   $idResult = mysqli_query($conn, "SELECT COALESCE(MAX(purchaseID), 0) + 1 AS nextID FROM Purchase FOR UPDATE");
+
+   if (!$idResult) {
+      die("Purchase ID generation failed: " . mysqli_error($conn));
+   }
+
+   $idRow = mysqli_fetch_assoc($idResult);
+   $purchaseID = $idRow['nextID'];
+
    $sql = "INSERT INTO Purchase(
-                            purchaseDate,
-                            subTotal,
-                            tax,
-                            total,
-                            status,
-                            customerID
+                          purchaseID,
+                          purchaseDate,
+                          subTotal,
+                          tax,
+                          total,
+                          status,
+                          customerID
                        )
                        VALUES(
+                          ?,
                           CURDATE(),
-                          ?,
-                          ?,
-                          ?,
-                          ?,
-                          ?
-                       )";
+                             ?,
+                             ?,
+                             ?,
+                             ?,
+                             ?
+                          )";
 
    $stmt = mysqli_prepare($conn, $sql);
 
@@ -138,14 +150,20 @@
       die("Prepare failed: " . mysqli_error($conn));
    }
 
-   mysqli_stmt_bind_param($stmt, "dddsi", $subTotal, $tax, $total, $status, $customerID);
+   mysqli_stmt_bind_param($stmt, "idddsi", $purchaseID, $subTotal, $tax, $total, $status, $customerID);
 
    if (!mysqli_stmt_execute($stmt)) {
       die("Purchase insert failed: " . mysqli_error($conn));
    }
 
-   $purchaseID = mysqli_insert_id($conn);
+   $idResult = mysqli_query($conn, "SELECT COALESCE(MAX(purchaseItemID), 0) + 1 AS nextID FROM PurchaseItem FOR UPDATE");
 
+   if (!$idResult) {
+      die("Purchase item ID generation failed: " . mysqli_error($conn));
+   }
+
+   $idRow = mysqli_fetch_assoc($idResult);
+   $nextPurchaseItemID = (int)$idRow['nextID'];
 
    foreach ($_SESSION['cart'] as $productID => $quantity) {
       $sql = "SELECT price
@@ -173,13 +191,17 @@
 
       $unitPrice = $product['price'];
 
+      $purchaseItemID = $nextPurchaseItemID++;
+
       $sql = "INSERT INTO PurchaseItem(
+                                   purchaseItemID,
                                    quantity,
                                    unitPrice,
                                    productID,
                                    purchaseID
                           )
                           VALUES(
+                             ?,
                              ?,
                              ?,
                              ?,
@@ -192,7 +214,7 @@
          die("Prepare failed: " . mysqli_error($conn));
       }
 
-      mysqli_stmt_bind_param($stmt, "idii", $quantity, $unitPrice, $productID, $purchaseID);
+      mysqli_stmt_bind_param($stmt, "iidii", $purchaseItemID, $quantity, $unitPrice, $productID, $purchaseID);
 
       if (!mysqli_stmt_execute($stmt)) {
          die("PurchaseItem insert failed: " . mysqli_error($conn));
@@ -242,6 +264,10 @@
    $customerName = $user['username'];
    $customerEmail = $user['email'];
 
+   if (!mysqli_commit($conn)) {
+      die("Order commit failed: " . mysqli_error($conn));
+   }
+
    $adminResult = sendOrderNotification($customerName, $customerEmail, $purchaseID, $total);
 
    $customerResult = sendCustomerConfirmation($customerName, $customerEmail, $purchaseID, $total);
@@ -249,5 +275,5 @@
    unset($_SESSION['cart']);
 
    header("Location: orderConfirmation.php");
-   
+
    exit();
