@@ -63,15 +63,7 @@
                                   '$category'
                                )";
 
-            if (mysqli_query($conn, $sql)) {
-    echo json_encode([
-        "success" => true,
-        "message" => "Product inserted successfully."
-    ]);
-} else {
-    die(mysqli_error($conn));
-}
-           if (mysqli_query($conn, $sql)) {
+        if (mysqli_query($conn, $sql)) {
               echo json_encode(["success" => true, "message" => "Product inserted successfully."]);
             
               exit();
