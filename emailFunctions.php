@@ -5,6 +5,8 @@
 
    function sendOrderNotification($customerName, $customerEmail, $orderId, $orderTotal) {
       try {
+         var_dump(getenv("RESEND_API_KEY"));
+         exit(); 
          $resend = Resend::client(getenv("RESEND_API_KEY"));
 
          $html = "<h2>New Order Received</h2>
@@ -22,6 +24,8 @@
 
    function sendCustomerConfirmation($customerName, $customerEmail, $orderId, $orderTotal) {
       try {
+         var_dump(getenv("RESEND_API_KEY"));
+         exit(); 
          $resend = Resend::client(getenv("RESEND_API_KEY"));
 
          $html = "<h2>Order Confirmation</h2>
