@@ -59,11 +59,14 @@
                   },
                   body: body
                })
-               .then(response => response.text())
-.then(text => {
-   console.log(text);
-   document.getElementById("message").innerHTML = text;
-})
+               .then(response => response.json())
+               .then(data => {
+                  document.getElementById("message").innerHTML = data.message;
+
+                  if (data.success) {
+                  document.getElementById("productForm").reset();
+                  }
+               })
                .catch(error => {
                   console.error(error);
 
