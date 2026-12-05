@@ -19,8 +19,8 @@
    require_once __DIR__ . '/config.php';
 
    if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-}
+      die("Connection failed: " . mysqli_connect_error());
+   }
     
    if (!$conn) {
       echo json_encode(["success" => false, "message" => mysqli_connect_error()]);
@@ -46,69 +46,66 @@
       if (mysqli_num_rows($result) > 0) {
          echo json_encode(["success" => false, "message" => "That product already exists. Use Update Product instead."]);
       } else {
-          $result = mysqli_query(
-    $conn,
-    "SELECT MAX(productID) + 1 AS nextID FROM Product"
-);
+          $result = mysqli_query($conn, "SELECT MAX(productID) + 1 AS nextID FROM Product");
+          $row = mysqli_fetch_assoc($result);
+          $nextID = $row['nextID'];
 
-$row = mysqli_fetch_assoc($result);
-$nextID = $row['nextID'];
+          if (!$nextID) {
+             $nextID = 1;
+          } 
 
-if (!$nextID) {
-    $nextID = 1;
-}
-
-$sql = "INSERT INTO Product(
-            productID,
-            productName,
-            description,
-            price,
-            stockQuantity,
-            imageURL,
-            category
-        )
-        VALUES(
-            '$nextID',
-            '$productName',
-            '$description',
-            '$price',
-            '$stockQuantity',
-            '$imageURL',
-            '$category'
-        )";
-        if (mysqli_query($conn, $sql)) {
+          $sql = "INSERT INTO Product(
+             productID,
+             productName,
+             description,
+             price,
+             stockQuantity,
+             imageURL,
+             category
+          )
+          VALUES(
+             '$nextID',
+             '$productName',
+             '$description',
+             '$price',
+             '$stockQuantity',
+             '$imageURL',
+             '$category'
+          )";
+        
+          if (mysqli_query($conn, $sql)) {
               echo json_encode(["success" => true, "message" => "Product inserted successfully."]);
             
               exit();
+          } else {
+                echo json_encode(["success" => false, "message" => mysqli_error($conn)]);
+            }
+        }
+   } elseif ($action == 'updateProduct') {
+        $check = "SELECT * FROM Product
+                  WHERE productName='$productName'
+                 ";
+
+        $result = mysqli_query($conn, $check);
+
+        if (mysqli_num_rows($result) > 0) {
+           $sql = "UPDATE Product SET
+                                 description='$description',
+                                 price='$price',
+                                 stockQuantity='$stockQuantity',
+                                 imageURL='$imageURL',
+                                 category='$category'
+                   WHERE productName='$productName'
+                  ";
+
+           if (mysqli_query($conn, $sql)) {
+              echo json_encode(["success" => true, "message" => "Product updated successfully."]);
            } else {
                 echo json_encode(["success" => false, "message" => mysqli_error($conn)]);
              }
-        }
-      } elseif ($action == 'updateProduct') {
-           $check = "SELECT * FROM Product
-                     WHERE productName='$productName'
-                    ";
-
-           $result = mysqli_query($conn, $check);
-
-           if (mysqli_num_rows($result) > 0) {
-              $sql = "UPDATE Product SET
-                                     description='$description',
-                                     price='$price',
-                                     stockQuantity='$stockQuantity',
-                                     imageURL='$imageURL',
-                                     category='$category'
-                      WHERE productName='$productName'
-                     ";
-
-              if (mysqli_query($conn, $sql)) {
-                 echo json_encode(["success" => true, "message" => "Product updated successfully."]);
-              } else {
-                   echo json_encode(["success" => false, "message" => mysqli_error($conn)]);
-                }
-           } else {
-                echo json_encode(["success" => false, "message" => "Product does not exist. Use Add Product instead."]);
-             }
+        } else {
+             echo json_encode(["success" => false, "message" => "Product does not exist. Use Add Product instead."]);
+          }
         } elseif ($action == 'deleteProduct') {
              $check = "SELECT * FROM Product
                        WHERE productName='$productName'
