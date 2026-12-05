@@ -46,22 +46,36 @@
       if (mysqli_num_rows($result) > 0) {
          echo json_encode(["success" => false, "message" => "That product already exists. Use Update Product instead."]);
       } else {
-           $sql = "INSERT INTO Product(
-                                   productName,
-                                   description,
-                                   price,
-                                   stockQuantity,
-                                   imageURL,
-                                   category
-                               )
-                               VALUES(
-                                  '$productName',
-                                  '$description',
-                                  '$price',
-                                  '$stockQuantity',
-                                  '$imageURL',
-                                  '$category'
-                               )";
+          $result = mysqli_query(
+    $conn,
+    "SELECT MAX(productID) + 1 AS nextID FROM Product"
+);
+
+$row = mysqli_fetch_assoc($result);
+$nextID = $row['nextID'];
+
+if (!$nextID) {
+    $nextID = 1;
+}
+
+$sql = "INSERT INTO Product(
+            productID,
+            productName,
+            description,
+            price,
+            stockQuantity,
+            imageURL,
+            category
+        )
+        VALUES(
+            '$nextID',
+            '$productName',
+            '$description',
+            '$price',
+            '$stockQuantity',
+            '$imageURL',
+            '$category'
+        )";
 echo $sql;
 exit();         
         if (mysqli_query($conn, $sql)) {
