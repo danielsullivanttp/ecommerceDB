@@ -62,7 +62,8 @@
                                   '$imageURL',
                                   '$category'
                                )";
-
+echo $sql;
+exit();         
         if (mysqli_query($conn, $sql)) {
               echo json_encode(["success" => true, "message" => "Product inserted successfully."]);
             
