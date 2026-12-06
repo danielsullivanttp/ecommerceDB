@@ -14,12 +14,10 @@
                   <p><strong>Customer Email:</strong> {$customerEmail}</p>
                   <p><strong>Order Total:</strong> $" . number_format($orderTotal, 2) . "</p>
                  ";
+         $resend->emails->send(['from' => 'onboarding@resend.dev', 'to' => ['daniel.sullivan.ttp@gmail.com'], 'subject' => "New Order #{$orderId}", 'html' => $html]);
 
-         $result = $resend->emails->send(['from' => 'onboarding@resend.dev', 'to' => ['daniel.sullivan.ttp@gmail.com'], 'subject' => "New Order #{$orderId}", 
-                                          'html' => $html]);
-
-         var_dump($result);
-         exit();
+         return true;
+      
       } catch (Exception $e) {
            return $e->getMessage();
         }
