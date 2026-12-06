@@ -268,9 +268,9 @@
       die("Order commit failed: " . mysqli_error($conn));
    }
 
-   $adminResult = sendOrderNotification($customerName, $customerEmail, $purchaseID, $total);
+   // $adminResult = sendOrderNotification($customerName, $customerEmail, $purchaseID, $total);
 
-   $customerResult = sendCustomerConfirmation($customerName, $customerEmail, $purchaseID, $total);
+   // $customerResult = sendCustomerConfirmation($customerName, $customerEmail, $purchaseID, $total);
 
    unset($_SESSION['cart']);
 
