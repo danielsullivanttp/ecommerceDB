@@ -268,6 +268,10 @@
       die("Order commit failed: " . mysqli_error($conn));
    }
 
+   sendOrderNotification($customerName, $customerEmail, $purchaseID, $total);
+
+   sendCustomerConfirmation($customerName, $customerEmail, $purchaseID, $total);
+
    unset($_SESSION['cart']);
 
    header("Location: orderConfirmation.php");
