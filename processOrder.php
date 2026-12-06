@@ -274,8 +274,6 @@
 
    unset($_SESSION['cart']);
 
-   die("I REACHED THE END");
-   
    header("Location: orderConfirmation.php");
 
    exit();
