@@ -274,9 +274,7 @@
 
    unset($_SESSION['cart']);
 
-   if (headers_sent($file, $line)) {
-    die("Headers already sent in $file on line $line");
-   }
+   die("I REACHED THE END");
    
    header("Location: orderConfirmation.php");
 
